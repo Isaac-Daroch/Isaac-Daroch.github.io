@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" data-pal="std">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muchas redes, uno o varios cuerpos · Isaac Daroch · ASE201</title>
+<meta name="description" content="Presentación interactiva del Proyecto de Tesis I (ASE201): varias redes neuronales que deciden dentro de uno o varios cuerpos robóticos.">
+<link rel="canonical" href="https://isaac-daroch.github.io/ase201/web/">
+<link rel="stylesheet" href="css/estilo.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<a class="skip" href="#lectura" id="skipLink">Saltar a la versión de lectura</a>
+
+<div id="viewport" aria-hidden="false">
+  <div id="world"></div>
+</div>
+
+<header id="bar" role="toolbar" aria-label="Controles">
+  <div class="brand"><span class="dot"></span><span id="brandTxt">Isaac Daroch · ASE201</span></div>
+  <div class="tools">
+    <button id="bPrev" class="ib" aria-label="Anterior">‹</button>
+    <span id="counter" aria-live="polite">1 / 19</span>
+    <button id="bNext" class="ib" aria-label="Siguiente">›</button>
+    <button id="bOver" class="tb">Vista general</button>
+    <button id="bGuion" class="tb" aria-expanded="false" aria-controls="guion">Guion</button>
+    <button id="bListen" class="tb" aria-pressed="false">Escuchar</button>
+    <button id="bMotion" class="tb" aria-pressed="false">Pausar animación</button>
+    <select id="selLang" aria-label="Idioma">
+      <option value="es">Español</option><option value="en">English</option><option value="de">Deutsch</option><option value="nl">Nederlands</option>
+    </select>
+    <button id="bA11y" class="tb" aria-expanded="false" aria-controls="a11yPanel">Accesibilidad</button>
+  </div>
+</header>
+
+<div id="a11yPanel" role="dialog" aria-label="Accesibilidad" hidden>
+  <fieldset><legend id="lPal">Paleta</legend><div id="palOpts"></div></fieldset>
+  <div class="row"><span id="lText">Tamaño del texto</span>
+    <button id="fsMinus" class="ib" aria-label="Texto más pequeño">A−</button>
+    <button id="fsPlus" class="ib" aria-label="Texto más grande">A+</button></div>
+  <label class="row"><input type="checkbox" id="chkMotion"> <span id="lMotion">Reducir animación</span></label>
+  <label class="row"><input type="checkbox" id="chkRead"> <span id="lRead">Modo lectura</span></label>
+  <div class="row"><button id="bNotes" class="tb">Notas del orador</button><button id="bBackup" class="tb">Respaldo</button></div>
+  <p id="helpTxt" class="help"></p>
+</div>
+
+<div id="live" class="sr" aria-live="polite"></div>
+<aside id="guion" aria-label="Guion" hidden tabindex="-1"></aside>
+<div id="tip" role="tooltip" hidden></div>
+
+<main id="lectura" hidden tabindex="-1"></main>
+
+<div id="backup" role="dialog" aria-modal="true" hidden>
+  <button id="bkClose" class="tb">Cerrar</button>
+  <button id="bkPrev" class="ib" aria-label="Anterior">‹</button>
+  <figure><img id="bkImg" alt=""><figcaption id="bkCap"></figcaption></figure>
+  <button id="bkNext" class="ib" aria-label="Siguiente">›</button>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
